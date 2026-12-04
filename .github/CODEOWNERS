@@ -1,0 +1,13 @@
+# Protect all course files and starter templates (instructors own everything by default)
+* @longphan-labs
+
+# Allow students to submit into their own daily lab & team folders
+/submissions/jovan-wee/ @longphan-labs
+/submissions/gerrard--choo/ @longphan-labs
+/submissions/ian-ang/ @longphan-labs
+/submissions/zane-ng/ @longphan-labs
+/submissions/reyes-loh/ @longphan-labs
+/submissions/trysten-lee/ @longphan-labs
+/submissions/team-01/ @longphan-labs
+/submissions/team-02/ @longphan-labs
+/submissions/team-03/ @longphan-labs

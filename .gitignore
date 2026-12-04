@@ -1,0 +1,30 @@
+# Python & uv virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Datasets (keep folders via .gitkeep, ignore all data files & subfolders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Safety net: prevent accidental commits of large data/database files anywhere
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Secrets & API keys (important for Module 4 APIs)
+.env
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Quarto render cache
+.quarto/
+*_files/
