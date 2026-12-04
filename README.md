@@ -58,19 +58,3 @@ git push -u origin student-yourname
 3. Verify the branches at the top: **`base: main` ← `compare: student-yourname`**.
 4. Set the title to **`Day X - <Your Name>`** (e.g., `Day 1 - John`).
 5. Click **Create pull request**. Your Tech Lead will review and merge your work.
-
----
-
-## Day 1: Python, NumPy & Pandas I
-
-### Mission: *Wednesday Morning — Who Slowed the Web Server?*
-
-- **Datasets:** Download the Monday & Wednesday CIC-IDS2017 flow files and save them in `data/rawday01_datasets/cic_ids2017/`.
-- **Starter Notebooks** (copy from `starter/day01/` to `submissions/<your_name>/day01/`):
-  1. `00_diagnostic.ipynb` — Workstation smoke test & baseline check
-  2. `01_ticket_numpy.ipynb` — NumPy vectorised baseline analysis
-  3. `02_ticket_pandas_cleaning.ipynb` — Pandas cleaning, Parquet export & investigation
-- **Target Deliverables:**
-  - Flagged host(s) with data evidence
-  - Clean `.parquet` file saved locally in `data/processed/`
-  - Completed notebooks submitted via Pull Request by 5:15 PM
