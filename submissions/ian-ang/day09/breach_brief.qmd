@@ -1,0 +1,139 @@
+---
+subtitle: "VERIS Community Database (VCDB) Empirical Risk Profile"
+author: "CDA-P10 Analyst Team"
+date: today
+params:
+  industry: "Healthcare"
+  data_path: "../../data/raw/day09_datasets/vcdb.json"
+format:
+  html:
+    toc: false
+    embed-resources: true
+    theme: cosmo
+  pdf:
+    documentclass: article
+    geometry: margin=0.85in
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+
+#| tags: [parameters]
+industry = "Healthcare"
+data_path = "../../../data/raw/day09_datasets/vcdb.json"
+target_ind = str(industry).strip()
+print(f'---title: "Executive Security Breach Briefing: {target_ind}"---')
+```
+
+```{python}
+import json
+from pathlib import Path
+import duckdb
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+
+NAICS_MAP = {
+    "62": "Healthcare",
+    "92": "Public Administration",
+    "52": "Finance and Insurance",
+    "61": "Educational Services",
+    "54": "Professional & Technical Services",
+    "51": "Information",
+    "44": "Retail Trade",
+    "45": "Retail Trade",
+    "31": "Manufacturing",
+    "32": "Manufacturing",
+    "33": "Manufacturing",
+    "72": "Accommodation & Food Services",
+}
+
+raw_path = Path(data_path)
+with open(raw_path, "r", encoding="utf-8") as f:
+    incidents = json.load(f)
+
+rows = []
+for inc in incidents:
+    action_keys = [k for k in inc.get("action", {}).keys() if k != "Unknown"]
+    actor_keys = [k for k in inc.get("actor", {}).keys() if k != "Unknown"]
+    ctry_list = inc.get("victim", {}).get("country", ["Unknown"])
+    raw_naics = str(inc.get("victim", {}).get("industry", "00")).strip()
+    ind_name = inc.get("victim", {}).get("industry_name") or NAICS_MAP.get(raw_naics[:2], f"Other (NAICS {raw_naics[:2]})")
+    rows.append({
+        "incident_id": inc.get("incident_id"),
+        "year": inc.get("timeline", {}).get("incident", {}).get("year"),
+        "naics_2": raw_naics[:2],
+        "industry": ind_name,
+        "country": ctry_list[0] if ctry_list else "Unknown",
+        "action": action_keys[0].title() if action_keys else "Unknown",
+        "actor": actor_keys[0].title() if actor_keys else "Unknown",
+        "records_exposed": int(inc.get("attribute", {}).get("confidentiality", {}).get("data_total", 0) or 0),
+    })
+
+flat_df = pd.DataFrame(rows)
+con = duckdb.connect()
+con.register("vcdb", flat_df)
+
+
+sector_df = con.execute("""
+    SELECT * FROM vcdb
+    WHERE LOWER(industry) = LOWER(?)
+""", [target_ind]).df()
+
+total_all = len(flat_df)
+total_sec = len(sector_df)
+us_share = (flat_df["country"] == "US").mean() * 100
+```
+
+## Executive Takeaway (`{python} target_ind`)
+
+Across **`{python} f"{total_all:,}"`** public VCDB records, **`{python} target_ind`** accounts for **`{python} f"{total_sec:,}"`** documented breaches (**`{python} f"{total_sec/total_all*100:.1f}%"`** of corpus).
+
+> **Data Caveat (Coverage & Coding Lag):** VCDB captures publicly disclosed breaches (`{python} f"{us_share:.0f}%"` US-headquartered) and exhibits multi-year coding lag in recent years. Management decisions should rely on **within-sector action shares (%)** rather than raw year-over-year counts.
+
+```{python}
+action_shares = (
+    sector_df["action"]
+    .value_counts(normalize=True)
+    .mul(100)
+    .sort_values(ascending=True)
+)
+
+fig, ax = plt.subplots(figsize=(7.5, 3.6), dpi=150)
+colors = ["#94A3B8"] * (len(action_shares) - 1) + ["#1E3A8A"]
+bars = ax.barh(action_shares.index, action_shares.values, color=colors, height=0.6)
+
+for bar in bars:
+    w = bar.get_width()
+    ax.text(w + 0.8, bar.get_y() + bar.get_height()/2, f"{w:.1f}%", va="center", fontsize=9.5, fontweight="bold", color="#1E293B")
+
+top_action = action_shares.index[-1]
+top_pct = action_shares.values[-1]
+ax.set_title(f"{top_action} drives {top_pct:.1f}% of documented {target_ind} breaches", loc="left", fontsize=12, fontweight="bold", color="#0F172A", pad=10)
+ax.set_xlabel("Share of Sector Incidents (%)", fontsize=9.5, color="#475569")
+ax.set_xlim(0, max(action_shares.values) * 1.18)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="x", linestyle="--", alpha=0.35)
+plt.tight_layout()
+plt.show()
+```
+
+### Sector Action Breakdown Table
+
+```{python}
+summary_tbl = con.execute("""
+    SELECT
+        action AS "Threat Action",
+        COUNT(*) AS "Incidents",
+        ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS "Share (%)",
+        CAST(MEDIAN(NULLIF(records_exposed, 0)) AS BIGINT) AS "Median Records Exposed"
+    FROM sector_df
+    GROUP BY action
+    ORDER BY "Incidents" DESC
+""").df()
+summary_tbl
+```
