@@ -1,0 +1,52 @@
+---
+title: "HDB Resale Market Briefing: {{< meta params.region >}} Region"
+subtitle: "Module 5 Reporting Practical · Singapore Public Housing Resale Analysis (2022–2026)"
+author: "Candidate Name / ID"
+date: today
+params:
+  region: "Central"
+  data_path: "../../data/raw/m5_assessment_datasets/sg_hdb_resale_unseen.csv"
+format:
+  html:
+    toc: false
+    embed-resources: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+#| tags: [parameters]
+region = "Central"
+data_path = "../../data/raw/m5_assessment_datasets/sg_hdb_resale_unseen.csv"
+```
+
+```{python}
+from pathlib import Path
+import duckdb
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# TODO (Part A): Load `data_path` into DuckDB, deduplicate on `txn_id`, exclude NULL `floor_area_sqm`,
+# compute `price_per_sqm = resale_price_sgd / floor_area_sqm`, and filter for `region`.
+```
+
+## Executive Takeaway
+
+*(TODO Part C & D: Replace with dynamic inline `{python}` summary metrics for `region`, median price per sqm, million-dollar flat share, and explicit `2026-Q4` partial-quarter caveat.)*
+
+```{python}
+# TODO (Part B): Generate your 3 action-titled, decluttered Matplotlib/Seaborn charts:
+# 1. Quarterly median price_per_sqm trend (annotating 2026-Q4 partial registration lag)
+# 2. Town-level median price_per_sqm horizontal bar (highlighting towns in `region`)
+# 3. Resale price distribution by flat_type (showing right-skewed million-dollar outliers)
+```
+
+### Regional Flat-Type Summary Table
+
+```{python}
+# TODO (Part C): Output a clean DuckDB summary table by `flat_type` for `region`
+```
