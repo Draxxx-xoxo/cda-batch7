@@ -1,7 +1,7 @@
 # Capstone Project — [Team Name]: [Project Title]
 
-**Team Members:** [Member 1], [Member 2], [Member 3]  
-**Dataset Source:** Kaggle — [Dataset Name & Link]  
+**Team Members:** [Member 1], [Member 2], [Member 3]
+**Dataset Source:** Kaggle — [Dataset Name & Link]
 **Assigned Folder:** `submissions/team-01/` (Car Incidents USA) or `submissions/team-02/` (Chess Analytics)
 
 ---
@@ -26,3 +26,14 @@
 ```bash
 streamlit run app/app.py
 ```
+
+## 5. Team Contributions & Authorship Log
+*Each member must fill in their own row before the Day 12 presentation and oral defence.*
+
+| Team Member | Role / Owned Component | Key Files / Deliverables | Share (%) | AI Tools Used & How Verified |
+| :--- | :--- | :--- | :---: | :--- |
+| [Member 1] | [e.g., SQL Pipeline & Data Hygiene] | `sql/01_...`, `sql/02_...` | [e.g., 34%] | [e.g., Syntax hints; verified row counts & EXCEPT = 0] |
+| [Member 2] | [e.g., Analysis Views & Streamlit App] | `sql/03_...`, `app/app.py` | [e.g., 33%] | [e.g., Chart layout; checked NULL/timezone handling] |
+| [Member 3] | [e.g., Executive Report & Slides] | `report/capstone_report.qmd`, `slides/` | [e.g., 33%] | [e.g., Proofreading; verified metrics against SQL views] |
+
+**Peer Help / Collaboration Note:** *(Briefly note any cross-member debugging, mentoring, or shared pairing—e.g., who helped unblock SQL/Python issues.)*
