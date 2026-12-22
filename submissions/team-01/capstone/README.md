@@ -1,4 +1,4 @@
-# Capstone Project — [Team Name]: [Project Title]
+# Capstone Project — Doom: Elements and Collisions
 
 **Team Members:** Jovan Wee, Trysten Lee, Zane Ng Fei Xiang  
 **Dataset Source:** [Kaggle — US Accidents (2016 - 2023)](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents/data)  

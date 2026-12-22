@@ -119,7 +119,7 @@ Recorded accidents, not risk. Severe means a big disruption to traffic, not inju
 ## {height=130px}
 
 ::: {.card}
-**Can last year's hotspots predict this year's accidents? Yes. The 5% of places with the most accidents in one year had 32-44% of the next year's accidents.**
+**Can last year's hotspots predict this year's accidents? Highly Likely. The 5% of places with the most accidents in one year had 32-44% of the next year's accidents.**
 
 **Action:** Use last year's hotspots to decide where to do road safety checks this year.
 :::
