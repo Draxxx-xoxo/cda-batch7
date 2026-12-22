@@ -31,11 +31,11 @@ format:
 ::: {.card title="Which weather goes with the most accidents?"}
 **Action:** Give the strongest warnings for heavy rain, rain and snow/ice. They have the biggest increases.
 
-![](figures/2_accident_rate_by_weather.png){fig-alt="Bars showing the change in accidents per hour for each type of weather, compared with dry weather"}
+![](../figures/2_accident_rate_by_weather.png){fig-alt="Bars showing the change in accidents per hour for each type of weather, compared with dry weather"}
 :::
 
 ::: {.card title="How do we know this isn't a fluke?"}
-![](figures/4_robustness_checks.png){fig-alt="Ratios with the real weather and with the weather from a week later"}
+![](../figures/4_robustness_checks.png){fig-alt="Ratios with the real weather and with the weather from a week later"}
 :::
 
 ## {height=560px}
@@ -43,7 +43,7 @@ format:
 ::: {.card title="Do more rain and lower visibility mean more accidents?"}
 **Action:** Don't wait for heavy rain. Warn drivers when any rain is forecast: even the lightest goes with 29% more accidents.
 
-![](figures/10_dose_response.png){fig-alt="Lines showing the change in accidents by rainfall and by visibility"}
+![](../figures/10_dose_response.png){fig-alt="Lines showing the change in accidents by rainfall and by visibility"}
 :::
 
 ## {height=760px}
@@ -51,7 +51,7 @@ format:
 ::: {.card title="Where does bad weather matter most?"}
 **Action:** Plan for bad weather first in Utah, California and Michigan. Grey means too little data.
 
-![](figures/9_map_state_effect.png){.tall fig-alt="Tile map of the increase in accidents in bad weather for each state"}
+![](../figures/9_map_state_effect.png){.tall fig-alt="Tile map of the increase in accidents in bad weather for each state"}
 :::
 
 # Explore
@@ -79,7 +79,7 @@ format:
 ::: {.card title="Where they happened: the 20 cities with the most accidents" width="62%"}
 **Action:** Run local safety campaigns in Miami (FL), Houston (TX) and Los Angeles (CA) first.
 
-![](figures/13_map_top_cities.png){fig-alt="US map of accidents with the 20 cities that have the most"}
+![](../figures/13_map_top_cities.png){fig-alt="US map of accidents with the 20 cities that have the most"}
 :::
 
 ::: {.card title="State rankings" width="38%"}
@@ -103,7 +103,7 @@ Recorded accidents, not risk. Severe means a big disruption to traffic, not inju
 ::: {.card title="What kind of road, and what was nearby?"}
 **Action:** Don't only check highways. 47% of these accidents were on ordinary streets and roads.
 
-![](figures/15_roads_and_features.png){fig-alt="Bars of accidents by road type and by nearby road features"}
+![](../figures/15_roads_and_features.png){fig-alt="Bars of accidents by road type and by nearby road features"}
 :::
 
 ## {height=560px}
@@ -111,7 +111,7 @@ Recorded accidents, not risk. Severe means a big disruption to traffic, not inju
 ::: {.card title="When they happened"}
 **Action:** Time patrols and driver reminders for the peak: Tuesday from 7am to 8am.
 
-![](figures/11_week_heatmap.png){fig-alt="Heatmap of accidents by day of week and hour"}
+![](../figures/11_week_heatmap.png){fig-alt="Heatmap of accidents by day of week and hour"}
 :::
 
 # Hotspots
@@ -143,7 +143,7 @@ Recorded accidents, not risk. Severe means a big disruption to traffic, not inju
 ::: {.card title="Accidents in major cities" width="58%"}
 **Action:** Look for things you can fix in these places, such as signs, lighting or road layout.
 
-![](figures/14_map_city_zooms.png){.tall fig-alt="Close-up maps of accidents in major cities"}
+![](../figures/14_map_city_zooms.png){.tall fig-alt="Close-up maps of accidents in major cities"}
 :::
 
 ::: {.card title="Hotspots with the most accidents" width="42%"}
@@ -172,11 +172,11 @@ Recorded accidents, not risk per driver.
 ::: {.card title="What else goes with more accidents?"}
 **Action:** Have patrols and tow trucks ready at rush hour (7-9am and 4-6pm), and encourage people to travel at quieter times.
 
-![](figures/17_factors_compared.png){fig-alt="Bars comparing weather, rush hour, darkness and weekends"}
+![](../figures/17_factors_compared.png){fig-alt="Bars comparing weather, rush hour, darkness and weekends"}
 :::
 
 ## {height=80px}
 
 ::: {.card}
-These are links, not proof of cause, and the actions are ideas to test. Data, methods and limits: `documentation.md`.
+These are links, not proof of cause, and the actions are ideas to test. Data, methods and limits: `documentation.md` in the capstone folder.
 :::
