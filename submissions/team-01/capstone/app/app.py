@@ -2,16 +2,20 @@ import html
 from pathlib import Path
 
 import altair as alt
-import folium
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+try:
+    import folium  # only for the Hotspots map; the rest of the dashboard works without it
+except ImportError:
+    folium = None
+
 import prepare
 
 HERE = Path(__file__).parent
-ACCIDENTS = HERE / "data" / "clean" / "accidents_clean.parquet"  # the only data file
+ACCIDENTS = HERE.parent / "data" / "clean" / "accidents_clean.parquet"  # the only data file
 
 BLUE, ORANGE, GREY, PALE_BLUE = "#2a78d6", "#eb6834", "#a3a19b", "#b7d3f6"
 # State map: legend label, tile color, text color
@@ -657,7 +661,10 @@ def hotspots_page():
     with left:
         st.subheader("Places that are hotspots every year" if several else "Where the hotspots are")
         action("Inspect these places first. Look for things you can fix, such as signs, lighting or road layout.")
-        st.iframe(hotspot_map(spots.head(MAP_SPOTS)), height=520)
+        if folium:
+            st.iframe(hotspot_map(spots.head(MAP_SPOTS)), height=520)
+        else:
+            st.info("The map needs the folium package, which isn't installed. The list of hotspots is on the right.")
         shown = f"The {MAP_SPOTS:,} hotspots with the most accidents, out of {len(spots):,}" if len(spots) > MAP_SPOTS else f"All {len(spots):,} hotspots"
         st.caption(f"{shown}, {full_years}. Hover for the road.")
     with right:

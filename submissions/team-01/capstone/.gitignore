@@ -1,0 +1,2 @@
+# Raw and cleaned data are too big for git (the raw CSV is about 3 GB)
+data/
