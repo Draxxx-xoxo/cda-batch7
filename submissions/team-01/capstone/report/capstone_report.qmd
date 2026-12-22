@@ -1,0 +1,182 @@
+---
+title: "US accidents and weather"
+subtitle: "Certified Data Analyst (CDA) Capstone"
+author: "Jovan Wee, Trysten Lee, Zane Ng"
+date: "2026-12-22"
+format:
+  dashboard:
+    orientation: rows
+    scrolling: true
+    embed-resources: true   # one HTML file that works offline
+    theme: default
+    lightbox: true          # click a chart to enlarge it
+    include-in-header:
+      text: |
+        <style>
+          .card-body img { display: block; margin: 0 auto; width: auto; max-width: 100%; max-height: 420px; }
+          .card-body img.tall { max-height: 620px; }
+        </style>
+---
+
+# Weather findings
+
+## {height=100px}
+
+::: {.card}
+**Does weather affect car accidents? Yes. Rain, snow and storms go with 51% more accidents per hour than dry weather** (likely range 45% to 58%).
+:::
+
+## {height=560px}
+
+::: {.card title="Which weather goes with the most accidents?"}
+**Action:** Give the strongest warnings for heavy rain, rain and snow/ice. They have the biggest increases.
+
+![](figures/2_accident_rate_by_weather.png){fig-alt="Bars showing the change in accidents per hour for each type of weather, compared with dry weather"}
+:::
+
+::: {.card title="How do we know this isn't a fluke?"}
+![](figures/4_robustness_checks.png){fig-alt="Ratios with the real weather and with the weather from a week later"}
+:::
+
+## {height=560px}
+
+::: {.card title="Do more rain and lower visibility mean more accidents?"}
+**Action:** Don't wait for heavy rain. Warn drivers when any rain is forecast: even the lightest goes with 29% more accidents.
+
+![](figures/10_dose_response.png){fig-alt="Lines showing the change in accidents by rainfall and by visibility"}
+:::
+
+## {height=760px}
+
+::: {.card title="Where does bad weather matter most?"}
+**Action:** Plan for bad weather first in Utah, California and Michigan. Grey means too little data.
+
+![](figures/9_map_state_effect.png){.tall fig-alt="Tile map of the increase in accidents in bad weather for each state"}
+:::
+
+# Explore
+
+## {height=175px}
+
+::: {.valuebox icon="car-front" color="light" title="Accidents"}
+7,610,699
+:::
+
+::: {.valuebox icon="clock" color="light" title="Hour with most accidents"}
+07:00
+:::
+
+::: {.valuebox icon="cloud-snow" color="light" title="In rain, storms or snow"}
+10%
+:::
+
+::: {.valuebox icon="moon-stars" color="light" title="After dark"}
+30%
+:::
+
+## {height=660px}
+
+::: {.card title="Where they happened: the 20 cities with the most accidents" width="62%"}
+**Action:** Run local safety campaigns in Miami (FL), Houston (TX) and Los Angeles (CA) first.
+
+![](figures/13_map_top_cities.png){fig-alt="US map of accidents with the 20 cities that have the most"}
+:::
+
+::: {.card title="State rankings" width="38%"}
+**Action:** Start with California, Florida and Texas: 42% of all accidents.
+
+| State | Accidents | Severe | Severe share |
+|:--|--:|--:|--:|
+| California | 1,716,607 | 284,860 | 16.6% |
+| Florida | 866,991 | 116,768 | 13.5% |
+| Texas | 577,932 | 127,498 | 22.1% |
+| South Carolina | 379,733 | 45,385 | 12.0% |
+| New York | 339,437 | 79,761 | 23.5% |
+| North Carolina | 332,455 | 39,765 | 12.0% |
+| Virginia | 297,014 | 69,170 | 23.3% |
+
+Recorded accidents, not risk. Severe means a big disruption to traffic, not injuries.
+:::
+
+## {height=560px}
+
+::: {.card title="What kind of road, and what was nearby?"}
+**Action:** Don't only check highways. 47% of these accidents were on ordinary streets and roads.
+
+![](figures/15_roads_and_features.png){fig-alt="Bars of accidents by road type and by nearby road features"}
+:::
+
+## {height=560px}
+
+::: {.card title="When they happened"}
+**Action:** Time patrols and driver reminders for the peak: Tuesday from 7am to 8am.
+
+![](figures/11_week_heatmap.png){fig-alt="Heatmap of accidents by day of week and hour"}
+:::
+
+# Hotspots
+
+## {height=130px}
+
+::: {.card}
+**Can last year's hotspots predict this year's accidents? Yes. The 5% of places with the most accidents in one year had 32-44% of the next year's accidents.**
+
+**Action:** Use last year's hotspots to decide where to do road safety checks this year.
+:::
+
+## {height=175px}
+
+::: {.valuebox icon="geo-alt" color="light" title="Hotspots every year, 2016-2022"}
+2,057
+:::
+
+::: {.valuebox icon="grid-3x3" color="light" title="Their share of all squares"}
+0.5%
+:::
+
+::: {.valuebox icon="car-front" color="light" title="Their share of all accidents"}
+18%
+:::
+
+## {height=840px}
+
+::: {.card title="Accidents in major cities" width="58%"}
+**Action:** Look for things you can fix in these places, such as signs, lighting or road layout.
+
+![](figures/14_map_city_zooms.png){.tall fig-alt="Close-up maps of accidents in major cities"}
+:::
+
+::: {.card title="Hotspots with the most accidents" width="42%"}
+**Action:** Start with I-605 in Downey, CA: 3,593 accidents.
+
+| Road | City | Accidents, 2016-2022 |
+|:--|:--|--:|
+| I-605 | Downey, CA | 3,593 |
+| Alexander Hamilton Bridge | Bronx, NY | 2,994 |
+| Harbor Fwy | Los Angeles, CA | 2,982 |
+| I-95 | Miami, FL | 2,897 |
+| I-95 | Fort Lee, NJ | 2,885 |
+| S Orange Blossom Trl | Orlando, FL | 2,768 |
+| I-75 | Atlanta, GA | 2,589 |
+| US-101 | Sherman Oaks, CA | 2,507 |
+| I-5 | Los Angeles, CA | 2,398 |
+| I-605 | Whittier, CA | 2,376 |
+
+Recorded accidents, not risk per driver.
+:::
+
+# Other factors
+
+## {height=560px}
+
+::: {.card title="What else goes with more accidents?"}
+**Action:** Have patrols and tow trucks ready at rush hour (7-9am and 4-6pm), and encourage people to travel at quieter times.
+
+![](figures/17_factors_compared.png){fig-alt="Bars comparing weather, rush hour, darkness and weekends"}
+:::
+
+## {height=80px}
+
+::: {.card}
+These are links, not proof of cause, and the actions are ideas to test. Data, methods and limits: `documentation.md`.
+:::
