@@ -21,28 +21,28 @@ These are links, not proof of cause. Methods and limits are in [documentation.md
 
 ## 2. Work Split
 
-| Part                           | Team member             | What it covers                                                                                                                                         | Files                                                                                         |
-| ------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| **Data cleaning and analysis** | Trysten Lee and Zane Ng | Downloading the data, checks and cleaning, weather vs dry hours (actual vs expected), robustness checks, severity, hotspots, other factors, and charts | `src/fetch_and_clean.ipynb`, `src/weather_analysis.ipynb`, `src/figures/`, `documentation.md` |
-| **Dashboard building**         | Jovan Wee               | The interactive Streamlit dashboard, its data tables, and the offline Quarto version                                                                   | `src/dashboard.py`, `src/prepare.py`, `src/dashboard_fallback.qmd`                            |
-| **Slides**                     | Zane Ng                 | The presentation deck, key findings and the action plan                                                                                                | Figma Slides deck                                                                             |
+| Part                           | Team member             | What it covers                                                                                                                                         | Files                                                                             |
+| ------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **Data cleaning and analysis** | Trysten Lee and Zane Ng | Downloading the data, checks and cleaning, weather vs dry hours (actual vs expected), robustness checks, severity, hotspots, other factors, and charts | `fetch_and_clean.ipynb`, `weather_analysis.ipynb`, `figures/`, `documentation.md` |
+| **Dashboard building**         | Jovan Wee               | The interactive Streamlit dashboard, its data tables, and the offline Quarto version                                                                   | `dashboard.py`, `prepare.py`, `report/dashboard_fallback.qmd`                     |
+| **Slides**                     | Zane Ng                 | The presentation deck, key findings and the action plan                                                                                                | Figma Slides deck                                                                 |
 
 ## 3. Folder Structure
 
-- `src/fetch_and_clean.ipynb` — Download from Kaggle, row counts, NULL and range checks, deduplication and cleaning
-- `src/prepare.py` — DuckDB SQL that builds the tables the dashboard reads (road type, weather groups, matched weather hours, hotspots)
-- `src/weather_analysis.ipynb` — The analysis: weather vs dry hours (actual vs expected), robustness checks, severity, hotspots, other factors, and charts
-- `src/dashboard.py` — Interactive Streamlit decision dashboard
-- `src/dashboard_fallback.qmd` — Quarto version of the dashboard, rendered to `src/dashboard_fallback.html` (works offline)
-- `src/figures/` — Charts saved by the analysis notebook
+- `fetch_and_clean.ipynb` — Download from Kaggle, row counts, NULL and range checks, deduplication and cleaning
+- `prepare.py` — DuckDB SQL that builds the tables the dashboard reads (road type, weather groups, matched weather hours, hotspots)
+- `weather_analysis.ipynb` — The analysis: weather vs dry hours (actual vs expected), robustness checks, severity, hotspots, other factors, and charts
+- `dashboard.py` — Interactive Streamlit decision dashboard
+- `report/dashboard_fallback.qmd` — Quarto version of the dashboard, rendered to `src/dashboard_fallback.html` (works offline)
+- ` figures/` — Charts saved by the analysis notebook
 - `documentation.md` — Data, cleaning, methods and limits
 - Slides — presented from Figma Slides
 
 ## 4. Data Setup
 
 1. Install the dependencies with [uv](https://docs.astral.sh/uv/): `uv sync`
-2. Run `src/fetch_and_clean.ipynb`. It downloads the Kaggle CSV to `src/data/raw/` and saves the cleaned data to `src/data/clean/accidents_clean.parquet`. The `src/data/` folder is gitignored.
-3. Optional: run `src/weather_analysis.ipynb` to redo the analysis and charts.
+2. Run `fetch_and_clean.ipynb`. It downloads the Kaggle CSV to `data/raw/` and saves the cleaned data to `data/clean/accidents_clean.parquet`. The `data/` folder is gitignored.
+3. Optional: run `weather_analysis.ipynb` to redo the analysis and charts.
 
 |                    |      Rows |
 | ------------------ | --------: |
@@ -53,13 +53,13 @@ These are links, not proof of cause. Methods and limits are in [documentation.md
 ## 5. How to Run the Dashboard
 
 ```bash
-uv run streamlit run src/dashboard.py
+uv run streamlit run dashboard.py
 ```
 
 It opens at http://localhost:8501. The first start takes about 20 seconds while `prepare.py` builds its tables.
 
-**Without Python:** open `src/dashboard_fallback.html` in any browser. To rebuild it:
+**Without Python:** open `report/dashboard_fallback.html` in any browser. To rebuild it:
 
 ```bash
-quarto render src/dashboard_fallback.qmd
+quarto render report/dashboard_fallback.qmd
 ```
